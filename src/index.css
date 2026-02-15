@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Calming psychological intervention design system */
+
+@layer base {
+  :root {
+    /* Nature-inspired color palette */
+    --background: 75 36% 77%;
+    --foreground: 218 50% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 50% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 50% 11%;
+
+    /* Green accent primary */
+    --primary: 150 43% 63%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 150 43% 75%;
+
+    /* Light green secondary */
+    --secondary: 150 40% 91%;
+    --secondary-foreground: 218 50% 11%;
+
+    /* Subtle backgrounds */
+    --muted: 130 50% 3%;
+    --muted-foreground: 218 25% 45%;
+
+    /* Soft accent */
+    --accent: 150 40% 91%;
+    --accent-foreground: 218 50% 11%;
+
+    /* Warning/destructive */
+    --destructive: 0 65% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 220 13% 91%;
+    --input: 150 20% 95%;
+    --ring: 150 43% 63%;
+
+    /* Success green */
+    --success: 150 43% 63%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning amber */
+    --warning: 38 90% 65%;
+    --warning-foreground: 38 30% 15%;
+
+    /* Glass morphism gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(150 43% 75%), hsl(75 36% 85%));
+    --gradient-card: linear-gradient(145deg, hsla(0 0% 100% / 0.2), hsla(150 40% 95% / 0.3));
+    --gradient-glass: linear-gradient(145deg, hsla(0 0% 100% / 0.25), hsla(150 40% 95% / 0.15));
+
+    /* Soft shadows */
+    --shadow-soft: 0 10px 30px hsla(0 0% 0% / 0.06);
+    --shadow-card: 0 8px 24px hsla(218 50% 11% / 0.08);
+    --shadow-glow: 0 15px 40px hsla(150 43% 63% / 0.15);
+    --shadow-glass: 0 4px 30px hsla(0 0% 0% / 0.1);
+
+    /* Border radius */
+    --radius: 22px;
+    --radius-lg: 30px;
+    --radius-xl: 36px;
+
+    /* Backdrop blur */
+    --blur: 12px;
+    --blur-strong: 15px;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* Glass morphism utility classes */
+  .glass {
+    background: hsla(0 0% 100% / 0.2);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border: 1px solid hsla(0 0% 100% / 0.3);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-strong {
+    background: hsla(0 0% 100% / 0.25);
+    backdrop-filter: blur(var(--blur-strong));
+    -webkit-backdrop-filter: blur(var(--blur-strong));
+    border: 1px solid hsla(0 0% 100% / 0.3);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-glass {
+    background: var(--gradient-glass);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+
+  /* Interactive card animations */
+  .feature-card {
+    @apply transition-spring hover:scale-105 hover:shadow-glow cursor-pointer glass;
+    border-radius: var(--radius);
+  }
+
+  .hero-text {
+    background: linear-gradient(135deg, hsl(150 43% 45%), hsl(218 50% 25%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Floating navbar styles */
+  .floating-navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    border-radius: 20px;
+    padding: 0.75rem 2rem;
+  }
+
+  /* Custom border radius */
+  .rounded-nature {
+    border-radius: var(--radius);
+  }
+
+  .rounded-nature-lg {
+    border-radius: var(--radius-lg);
+  }
+
+  .rounded-nature-xl {
+    border-radius: var(--radius-xl);
+  }
+
+  /* Enhanced button styles */
+  .btn-nature {
+    @apply px-6 py-3 font-semibold transition-spring;
+    border-radius: 999px;
+    border: 1px solid hsl(var(--foreground));
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  .btn-nature:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px hsla(218 50% 11% / 0.12);
+  }
+
+  .btn-nature.secondary {
+    background: transparent;
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--border));
+  }
+}
